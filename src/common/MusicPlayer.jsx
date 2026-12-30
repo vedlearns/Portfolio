@@ -8,6 +8,7 @@ export const MusicPlayer = () => {
   const [isPlaying, setIsPlaying] = useState(false);
 
   const audioRef = useRef(null);
+  const touchStartX = useRef(null);
 
   const track = tracks[currentTrack];
 
@@ -65,6 +66,29 @@ export const MusicPlayer = () => {
     );
   };
 
+  // Swipe start
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  // Swipe end
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+
+    const touchEndX = e.changedTouches[0].clientX;
+    const difference = touchStartX.current - touchEndX;
+
+    if (Math.abs(difference) > 40) {
+      if (difference > 0) {
+        changeTrack(1); // Left swipe: Next
+      } else {
+        changeTrack(-1); // Right swipe: Previous
+      }
+    }
+
+    touchStartX.current = null;
+  };
+
   // Automatically play next track
   const handleEnded = () => {
     changeTrack(1);
@@ -72,7 +96,6 @@ export const MusicPlayer = () => {
 
   return (
     <div className="fixed bottom-6 right-8 z-[100] flex flex-col items-center gap-3">
-
       <audio
         ref={audioRef}
         onEnded={handleEnded}
@@ -86,7 +109,7 @@ export const MusicPlayer = () => {
         <button
           onClick={() => changeTrack(-1)}
           aria-label="Previous track"
-          className="absolute -left-9 rounded-full p-2 text-[#493B2D] transition-all duration-300 hover:scale-110 hover:text-[#8B2635]"
+          className="absolute -left-9 rounded-full p-2 text-[#493B2D] transition-colors duration-300 hover:text-[#8B2635]"
         >
           <ChevronLeft size={22} />
         </button>
@@ -94,8 +117,10 @@ export const MusicPlayer = () => {
         {/* Vinyl Record */}
         <button
           onClick={togglePlay}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           aria-label={isPlaying ? "Pause music" : "Play music"}
-          className="group relative h-20 w-20 overflow-hidden rounded-full shadow-[0_8px_25px_rgba(36,26,20,0.3)] transition-transform duration-300 hover:scale-105"
+          className="group relative h-20 w-20 overflow-hidden rounded-full shadow-[0_8px_25px_rgba(36,26,20,0.3)]"
         >
           <img
             src={track.image}
@@ -120,18 +145,16 @@ export const MusicPlayer = () => {
         <button
           onClick={() => changeTrack(1)}
           aria-label="Next track"
-          className="absolute -right-9 rounded-full p-2 text-[#493B2D] transition-all duration-300 hover:scale-110 hover:text-[#8B2635]"
+          className="absolute -right-9 rounded-full p-2 text-[#493B2D] transition-colors duration-300 hover:text-[#8B2635]"
         >
           <ChevronRight size={22} />
         </button>
-
       </div>
 
       {/* Player Instruction */}
       <span className="rounded-full bg-[#493B2D]/20 px-3 py-1 text-[10px] font-semibold tracking-widest text-[#FFF8E9]">
-        {isPlaying ? "Live More" : "Tap For Music"}
+        {isPlaying ? "Swipe!" : "Tap Me"}
       </span>
-
     </div>
   );
 };
