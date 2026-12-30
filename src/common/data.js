@@ -6,7 +6,6 @@ export const clientProjects = [
     role: "Frontend Developer",
     description:
       "Worked on NPD Task Management, Risk Tracking, and SKU & CQV Planning modules using Next.js. Also handled API integration and data flow across application modules.",
-    image: "/images/content/abinbev.jpg",
     link: "https://www.ab-inbev.com/",
   },
   {
@@ -16,7 +15,6 @@ export const clientProjects = [
     role: "QA Automation Engineer",
     description:
       "Performed manual testing and automated test execution using WebdriverIO to validate application functionality, identify defects, and track issues through JIRA.",
-    image: "/images/content/jcrew.jpg",
     link: "https://www.jcrew.com/",
   },
 ];
@@ -29,7 +27,6 @@ export const personalProjects = [
     role: "Full Stack Developer",
     description:
       "A personal media storage and streaming platform built with React, TypeScript, Java, and Spring Boot. Features secure authentication, media uploads, streaming, and cloud storage using AWS S3.",
-    image: "/images/MomentoFlix.png",
     link: "https://www.momentoflix.in/",
   },
   {
@@ -39,7 +36,6 @@ export const personalProjects = [
     role: "Frontend Developer | ML Integration",
     description:
       "A real-time sign language recognition application using React, TensorFlow.js, Handpose, and Fingerpose to recognize A–Z hand gestures directly through a webcam.",
-    image: "/images/SignBridge.png",
     link: "https://signbridgebyved.netlify.app/",
   },
 ];

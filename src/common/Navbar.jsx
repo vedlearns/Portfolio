@@ -12,10 +12,10 @@ export const Navbar = () => {
         <a
           key={link.href}
           href={link.href}
-          className="group relative py-2 font-['Bodoni_Moda'] text-[12px] font-semibold tracking-wide text-[#080604] transition-colors duration-300 hover:text-[#000000]"
+          className="group relative py-2 font-['Bodoni_Moda'] text-base font-extrabold tracking-wide text-[#300909] transition-colors duration-300 hover:text-[#681B28]"
         >
           {link.label}
-          <span className="absolute bottom-0 left-0 h-px w-0 bg-[#895206] transition-all duration-300 group-hover:w-full" />
+          <span className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#681B28] transition-all duration-300 group-hover:w-full" />
         </a>
       ))}
     </nav>

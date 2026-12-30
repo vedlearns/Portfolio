@@ -19,7 +19,6 @@ export default function App() {
       <main className="min-h-screen overflow-hidden bg-[#DED2B9] text-[#493B2D]">
         <Header />
         <HeroSection />
-        <Introduction />
         <Expertise />
         <Projects />
         <Contact />
